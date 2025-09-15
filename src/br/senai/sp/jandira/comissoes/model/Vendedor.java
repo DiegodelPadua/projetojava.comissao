@@ -9,6 +9,9 @@ public class Vendedor {
     double totalDeVendas;
     double percentualDaComissao;
     double valorDaComissaoEmReais;
+    int condicao;
+
+
 
     public void obterDados(){
         Scanner leitor =new Scanner(System.in);
@@ -24,7 +27,7 @@ public class Vendedor {
         totalDeVendas = leitor.nextDouble();
 
         calcularComissao();
-        exibirResultados();
+
 
 
     }
@@ -42,6 +45,7 @@ public class Vendedor {
 
         valorDaComissaoEmReais = totalDeVendas * percentualDaComissao / 100;
 
+        exibirResultados();
 
     }
 
@@ -53,5 +57,32 @@ public class Vendedor {
         System.out.println("PERCENTUAL DA COMISSÃO: %" + percentualDaComissao + "%");
         System.out.println("VALOR DA COMISSÃO PAGA: R$" + valorDaComissaoEmReais);
 
+
+
+        Scanner leitor =new Scanner(System.in);
+        System.out.println("---------------------------------------");
+        System.out.println("Calcular a comissão de outro vendedor? ");
+        System.out.println("Digite 1 para SIM e 0 para SAIR");
+        condicao = leitor.nextInt();
+
+        if (condicao == 1){
+            obterDados();
+            calcularComissao();
+
+
+
+        }else{
+            System.out.println("Bye!");
+
+        }
+
+
+
+
+
+
+
     }
+
+
 }
